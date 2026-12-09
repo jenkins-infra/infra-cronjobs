@@ -28,7 +28,8 @@ properties([
   pipelineTriggers([cron('0 0 * * 0')])
 ])
 
-node('linux') {
+// Use a VM as container agents are OOM-killed when compressing archive (most probably due to the ZST compression which seems to be memory hungry)
+node('linux-amd64') {
   withEnv(["ARCHIVE_NAME=${archiveName}"]) {
     def description = (currentBuild.description ? currentBuild.description + ' - ' : '') + "${archiveName}"
     currentBuild.description = description
